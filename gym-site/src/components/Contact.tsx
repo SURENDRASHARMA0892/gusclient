@@ -36,17 +36,43 @@ export function Contact() {
   const [values, setValues] = useState<FormState>(initial);
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
-  const onSubmit = (e: FormEvent) => {
+  const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const next = validate(values);
     setErrors(next);
+    setSubmitError("");
     if (Object.keys(next).length > 0) return;
 
-    const text = `Hi ${gymConfig.name}!\nName: ${values.name}\nPhone: ${values.phone}\nMessage: ${values.message}`;
-    window.open(getWhatsAppUrl(text), "_blank", "noopener,noreferrer");
-    setSubmitted(true);
-    setValues(initial);
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      });
+      const data = (await res.json().catch(() => null)) as {
+        errors?: FormErrors;
+        error?: string;
+      } | null;
+
+      if (!res.ok) {
+        if (data?.errors) setErrors(data.errors);
+        setSubmitError(data?.error ?? "Could not send your message.");
+        return;
+      }
+
+      const text = `Hi ${gymConfig.name}!\nName: ${values.name}\nPhone: ${values.phone}\nMessage: ${values.message}`;
+      window.open(getWhatsAppUrl(text), "_blank", "noopener,noreferrer");
+      setSubmitted(true);
+      setValues(initial);
+    } catch {
+      setSubmitError("Network error. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -155,7 +181,8 @@ export function Contact() {
                 Send a Message
               </h3>
               <p className="mt-2 text-sm text-fog-dim">
-                We&apos;ll open WhatsApp with your enquiry ready to send.
+                Your message is saved for our team, then WhatsApp opens ready to
+                send.
               </p>
 
               <div className="mt-8 flex-1 space-y-5">
@@ -229,12 +256,17 @@ export function Contact() {
               </div>
 
               <div className="mt-auto pt-6">
-                <Button type="submit" className="w-full">
-                  Send via WhatsApp
+                <Button type="submit" className="w-full" disabled={submitting}>
+                  {submitting ? "Sending…" : "Send via WhatsApp"}
                 </Button>
-                {submitted && (
+                {submitError && (
+                  <p className="mt-4 text-center text-sm text-red-400">
+                    {submitError}
+                  </p>
+                )}
+                {submitted && !submitError && (
                   <p className="mt-4 text-center text-sm text-lime">
-                    WhatsApp opened — thanks for reaching out.
+                    Message saved — WhatsApp opened. Thanks for reaching out.
                   </p>
                 )}
               </div>

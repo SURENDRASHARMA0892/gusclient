@@ -14,6 +14,7 @@ Premium modern gym & fitness marketing site.
 
 ```bash
 cd gym-site
+cp .env.example .env.local   # set ADMIN_PASSWORD
 npm install
 npm run dev
 ```
@@ -35,28 +36,42 @@ All brand, contact, address, prices, trainers, programs, and social links live i
 
 **`src/config/gym.ts`**
 
-Update WhatsApp / phone numbers there before client go-live (sample `555` numbers ship for demo).
+## Admin inbox (contact messages)
 
-## Environment variables
+Contact form submissions (name, phone, message) are saved and listed in a simple admin inbox.
+
+| Item | Detail |
+|---|---|
+| **URL** | [http://localhost:3000/admin](http://localhost:3000/admin) |
+| **Login** | Password from `ADMIN_PASSWORD` in `.env.local` / host env |
+| **Storage** | JSON file at `data/messages.json` (created automatically; gitignored) |
+
+### How it works
+
+1. Visitor submits the contact form → `POST /api/contact` appends to `data/messages.json`.
+2. WhatsApp still opens afterward with the same enquiry text.
+3. Open `/admin`, enter `ADMIN_PASSWORD`, view messages newest-first.
+
+### Environment variables
 
 | Variable | Required | Notes |
 |---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | Optional | Canonical site URL for Open Graph metadata (e.g. `https://your-domain.com`). On Vercel, `VERCEL_URL` is used automatically if this is unset. |
+| `ADMIN_PASSWORD` | **Yes for admin** | Password to unlock `/admin`. Set in `.env.local` locally and in your host dashboard for production. |
+| `NEXT_PUBLIC_SITE_URL` | Optional | Canonical site URL for Open Graph metadata. |
 | `VERCEL_URL` | Auto | Injected by Vercel — do not set manually. |
 
-No API keys or secrets are required for the current site.
+### Storage note (Vercel / serverless)
+
+JSON file storage works on a normal Node host (`npm run dev` / `npm start`). On **Vercel serverless**, the filesystem is ephemeral — messages may not persist across deploys/instances. For durable production on Vercel, switch the store to a database (SQLite via Turso, Postgres, etc.). v1 intentionally stays file-based.
 
 ## Deploy to Vercel
 
 This app lives in the **`gym-site/`** subdirectory of the repo.
 
-### Recommended (GitHub → Vercel)
-
 1. Import the GitHub repo in [Vercel](https://vercel.com/new).
 2. Set **Root Directory** to `gym-site`.
-3. Framework: Next.js (auto-detected). Build: `npm run build`. Install: `npm install`.
-4. Optional env: `NEXT_PUBLIC_SITE_URL=https://your-production-domain`.
-5. Deploy. Attach a custom domain in Vercel → Domains.
+3. Set env `ADMIN_PASSWORD` (and optional `NEXT_PUBLIC_SITE_URL`).
+4. Deploy.
 
 ### CLI
 
@@ -65,5 +80,3 @@ cd gym-site
 npx vercel          # preview
 npx vercel --prod   # production
 ```
-
-Requires a logged-in Vercel account (`npx vercel login`).

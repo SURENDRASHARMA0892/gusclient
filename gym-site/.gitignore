@@ -20,6 +20,9 @@
 # production
 /build
 
+# contact form inbox (local JSON store)
+/data/messages.json
+
 # misc
 .DS_Store
 *.pem
