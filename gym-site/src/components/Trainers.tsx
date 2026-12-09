@@ -1,12 +1,13 @@
 "use client";
 
+import Image from "next/image";
 import { Instagram } from "lucide-react";
 import { gymConfig } from "@/config/gym";
 import { Reveal, Stagger, StaggerItem } from "./ui/Reveal";
 
 export function Trainers() {
   return (
-    <section id="trainers" className="section-pad py-24 sm:py-32">
+    <section id="trainers" className="section-pad py-24 sm:py-28 lg:py-32">
       <div className="mx-auto max-w-6xl">
         <Reveal className="mb-14 max-w-2xl">
           <p className="mb-4 font-display text-xs tracking-wideish text-lime">
@@ -26,21 +27,22 @@ export function Trainers() {
             <StaggerItem key={trainer.name}>
               <article className="group overflow-hidden border border-line bg-ink-soft">
                 <div className="relative aspect-[4/5] overflow-hidden">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <Image
                     src={trainer.image}
                     alt={trainer.name}
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-transparent" />
                   <a
                     href={trainer.instagram}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center border border-line-strong bg-ink/60 text-fog backdrop-blur-sm transition-colors hover:border-lime hover:text-lime"
+                    className="absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center border border-line-strong bg-ink/70 text-fog backdrop-blur-sm transition-colors hover:border-lime hover:text-lime"
                     aria-label={`${trainer.name} on Instagram`}
                   >
-                    <Instagram size={18} />
+                    <Instagram size={18} aria-hidden />
                   </a>
                 </div>
                 <div className="p-6">

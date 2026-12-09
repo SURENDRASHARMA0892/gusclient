@@ -31,6 +31,9 @@ export const gymConfig = {
     /** Opens Google Maps search/directions for this address */
     mapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Sanjivani+Plaza+Second+Floor+Samdari+Rajasthan+344021+India",
+    /** Embedded map iframe (no API key required) */
+    mapsEmbedUrl:
+      "https://maps.google.com/maps?q=Sanjivani+Plaza,+Second+Floor,+Samdari,+Rajasthan+344021,+India&z=16&output=embed",
     hours: {
       weekdays: "Mon – Sat: 5:00 AM – 11:00 PM",
       weekends: "Sunday: Closed",
@@ -230,6 +233,9 @@ export const gymConfig = {
 
   aboutImage:
     "https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=1400&q=80",
+
+  ctaImage:
+    "https://images.unsplash.com/photo-1549060279-7e168fcee0c2?auto=format&fit=crop&w=2000&q=80",
 
   nav: [
     { label: "Home", href: "#home" },

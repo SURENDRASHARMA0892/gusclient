@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { gymConfig } from "@/config/gym";
 import { Reveal, Stagger, StaggerItem } from "./ui/Reveal";
 
@@ -7,17 +8,21 @@ export function About() {
   const { about, aboutImage } = gymConfig;
 
   return (
-    <section id="about" className="section-pad relative overflow-hidden py-24 sm:py-32">
+    <section
+      id="about"
+      className="section-pad relative overflow-hidden py-24 sm:py-28 lg:py-32"
+    >
       <div className="mx-auto grid max-w-6xl gap-14 lg:grid-cols-12 lg:gap-16">
         <Reveal className="relative lg:col-span-5">
-          <div className="relative aspect-[3/4] overflow-hidden">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+          <div className="relative aspect-[3/4] overflow-hidden border border-line">
+            <Image
               src={aboutImage}
               alt={`${gymConfig.name} training floor`}
-              className="h-full w-full object-cover"
+              fill
+              sizes="(max-width: 1024px) 100vw, 40vw"
+              className="object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink/70 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-transparent to-transparent" />
           </div>
           <div className="absolute -bottom-4 -right-4 hidden h-32 w-32 border border-lime/40 lg:block" />
         </Reveal>

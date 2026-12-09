@@ -7,7 +7,7 @@ export function Stats() {
   return (
     <section
       id="stats"
-      className="section-pad border-y border-line bg-ink py-16 sm:py-20"
+      className="section-pad border-y border-line bg-ink py-16 sm:py-20 lg:py-24"
     >
       <Stagger className="mx-auto grid max-w-6xl grid-cols-2 gap-10 lg:grid-cols-4 lg:gap-8">
         {gymConfig.stats.map((stat) => (

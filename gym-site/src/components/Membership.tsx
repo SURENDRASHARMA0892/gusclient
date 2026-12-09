@@ -7,7 +7,7 @@ import { Reveal, Stagger, StaggerItem } from "./ui/Reveal";
 
 export function Membership() {
   return (
-    <section id="membership" className="section-pad py-24 sm:py-32">
+    <section id="membership" className="section-pad py-24 sm:py-28 lg:py-32">
       <div className="mx-auto max-w-6xl">
         <Reveal className="mb-14 max-w-2xl">
           <p className="mb-4 font-display text-xs tracking-wideish text-lime">
